@@ -1,0 +1,177 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classificador de Emails — Desafio</title>
+    <meta
+      name="description"
+      content="Upload de email (.txt/.pdf) ou texto, com classificação Produtivo/Improdutivo e sugestão de resposta."
+    />
+    <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+    <script defer src="assets/js/app.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">AI</div>
+          <div class="brand__text">
+            <div class="brand__title">Classificador de Emails</div>
+            <div class="brand__subtitle">Produtivo vs. Improdutivo + resposta sugerida</div>
+          </div>
+        </div>
+        <nav class="topbar__nav" aria-label="Navegação">
+          <a class="link" href="results.html"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></span>Último resultado</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container page">
+      <section class="card">
+        <header class="card__header">
+          <h1 class="card__title">Enviar email para análise</h1>
+          <p class="card__hint">
+            Você pode anexar um <strong>.txt</strong>/<strong>.pdf</strong> ou colar o texto do email. O front já está
+            pronto para integrar com o backend Python.
+          </p>
+        </header>
+
+        <form id="emailForm" class="form" novalidate>
+          <fieldset class="fieldset">
+            <legend class="legend">Entrada</legend>
+
+            <div class="tabs" role="tablist" aria-label="Tipo de entrada">
+              <button
+                id="tabArquivo"
+                class="tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="painelArquivo"
+              >
+                Anexar arquivo
+              </button>
+              <button
+                id="tabTexto"
+                class="tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="painelTexto"
+              >
+                Colar texto
+              </button>
+            </div>
+
+            <div id="painelArquivo" class="tabpanel" role="tabpanel" aria-labelledby="tabArquivo">
+              <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Arraste e solte um arquivo">
+                <div class="dropzone__title">Arraste e solte aqui</div>
+                <div class="dropzone__subtitle">ou selecione um arquivo .txt / .pdf</div>
+                <div class="dropzone__actions">
+                  <label class="button button--secondary">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v14"/></svg></span>Escolher arquivo
+                    <input
+                      id="emailFile"
+                      class="sr-only"
+                      type="file"
+                      name="file"
+                      accept=".txt,.pdf,application/pdf,text/plain"
+                    />
+                  </label>
+                </div>
+                <div id="fileMeta" class="dropzone__meta" aria-live="polite"></div>
+              </div>
+              <p class="help">
+                Dica: para <strong>.txt</strong>, o front mostra um preview; para <strong>.pdf</strong>, o conteúdo será
+                lido no backend.
+              </p>
+            </div>
+
+            <div id="painelTexto" class="tabpanel is-hidden" role="tabpanel" aria-labelledby="tabTexto">
+              <label class="label" for="emailText">Texto do email</label>
+              <textarea
+                id="emailText"
+                name="text"
+                class="textarea"
+                placeholder="Cole aqui o conteúdo do email..."
+                rows="10"
+              ></textarea>
+              <div class="help-row">
+                <span class="help">Dica: cole o corpo do email (sem dados sensíveis, se possível).</span>
+                <span id="textCount" class="counter" aria-live="polite">0 caracteres</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend class="legend">Metadados (opcional)</legend>
+            <div class="grid">
+              <div class="field">
+                <label class="label" for="subject">Assunto</label>
+                <input id="subject" name="subject" class="input" type="text" placeholder="Ex.: Solicitação de status" />
+              </div>
+              <div class="field">
+                <label class="label" for="from">Remetente</label>
+                <input id="from" name="from" class="input" type="text" placeholder="Ex.: cliente@empresa.com" />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button id="submitBtn" class="button" type="submit"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.5 6L20 10l-6.5 2L12 18l-1.5-6L4 10l6.5-2L12 2z"/></svg></span>Processar</button>
+            <button id="clearBtn" class="button button--ghost" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span>Limpar</button>
+          </div>
+
+          <div id="statusArea" class="status" role="status" aria-live="polite"></div>
+          <div id="errorArea" class="alert is-hidden" role="alert"></div>
+
+          <details class="details">
+            <summary>Como o backend deve responder</summary>
+            <div class="details__body">
+              <p class="muted">
+                Este front envia <code>multipart/form-data</code> para <code id="apiEndpointLabel"></code>. Espera um
+                JSON no formato:
+              </p>
+              <pre class="code" aria-label="Exemplo de resposta JSON">
+{
+  "category": "Produtivo" | "Improdutivo",
+  "reply": "Texto da resposta sugerida",
+  "confidence": 0.0
+}
+              </pre>
+            </div>
+          </details>
+        </form>
+      </section>
+
+      <aside class="card card--compact">
+        <header class="card__header">
+          <h2 class="card__title">Recentes</h2>
+          <p class="card__hint">Últimas análises salvas neste navegador.</p>
+        </header>
+        <div id="historyEmpty" class="muted">Sem histórico ainda.</div>
+        <ul id="historyList" class="history" aria-label="Histórico"></ul>
+      </aside>
+    </main>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span class="muted">Desenvolvido por Roni Deringer</span>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/ronideringer/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/RoniDeringer/validator-email-py" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
+
+
+
+
+
+

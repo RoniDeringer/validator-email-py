@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resultado — Classificador de Emails</title>
+    <meta name="description" content="Resultado da classificação do email e resposta automática sugerida." />
+    <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+    <script defer src="assets/js/results.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">AI</div>
+          <div class="brand__text">
+            <div class="brand__title">Resultado</div>
+            <div class="brand__subtitle">Classificação e resposta sugerida</div>
+          </div>
+        </div>
+        <nav class="topbar__nav" aria-label="Navegação">
+          <a class="link" href="index.html"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Novo email</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container page">
+      <section class="card">
+        <header class="card__header">
+          <h1 class="card__title">Resultado da análise</h1>
+          <p id="resultMeta" class="card__hint"></p>
+          <div id="demoAlert" class="alert is-hidden" role="note"></div>
+        </header>
+
+        <div id="resultEmpty" class="muted is-hidden">Nenhum resultado encontrado. Volte e processe um email.</div>
+
+        <div id="resultContent" class="result is-hidden">
+          <div class="result__row">
+            <div>
+              <div class="label">Categoria</div>
+              <div id="categoryPill" class="pill" aria-label="Categoria"></div>
+            </div>
+            <div class="result__actions">
+              <button id="copyBtn" class="button button--secondary" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h10v10H9z"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>Copiar resposta</button>
+              <a id="backLink" class="button button--ghost" href="index.html"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>Voltar</a>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">Resposta sugerida</div>
+            <div class="reply">
+              <pre id="replyText" class="reply__text"></pre>
+            </div>
+          </div>
+
+          <details class="details">
+            <summary>Ver texto enviado / resumo</summary>
+            <div class="details__body">
+              <pre id="inputText" class="code code--wrap"></pre>
+            </div>
+          </details>
+          <details class="details">
+            <summary>Diagnóstico (backend)</summary>
+            <div class="details__body">
+              <p class="muted">Mostra as etapas do processamento (extração, classificação, LLM/fallback) retornadas pelo backend em modo dev.</p>
+              <pre id="diagnosticText" class="code code--wrap"></pre>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+        <footer class="footer">
+      <div class="container footer__inner">
+        <span class="muted">Desenvolvido por Roni Deringer</span>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/ronideringer/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/RoniDeringer/validator-email-py" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
+
+
+
+
+

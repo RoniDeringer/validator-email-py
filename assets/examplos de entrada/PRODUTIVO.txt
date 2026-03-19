@@ -1,0 +1,1 @@
+Olá, bom dia. Preciso de uma atualização do status da minha solicitação/protocolo 12345. O sistema está retornando “Falha de autenticação” ao tentar acessar desde hoje às 09:20. Poderiam verificar e me orientar como resolver?

@@ -1,0 +1,4 @@
+﻿RewriteEngine On
+
+# Route API to PHP proxy (so the front can call /api/process-email without port)
+RewriteRule ^api/process-email$ api/process-email.php [L]
