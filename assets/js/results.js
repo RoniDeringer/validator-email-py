@@ -91,16 +91,22 @@
   resultEmpty.classList.add("is-hidden");
   resultContent.classList.remove("is-hidden");
 
+  const copyLabelEl = copyBtn.querySelector(".button__label");
+  const setCopyLabel = (text) => {
+    if (copyLabelEl) copyLabelEl.textContent = text;
+    else copyBtn.textContent = text;
+  };
+
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(item.reply || "");
-      copyBtn.textContent = "Copiado!";
-      setTimeout(() => (copyBtn.textContent = "Copiar resposta"), 1200);
+      setCopyLabel("Copiado!");
+      setTimeout(() => setCopyLabel("Copiar resposta"), 1200);
     } catch {
-      copyBtn.textContent = "Falhou";
-      setTimeout(() => (copyBtn.textContent = "Copiar resposta"), 1200);
+      setCopyLabel("Falhou");
+      setTimeout(() => setCopyLabel("Copiar resposta"), 1200);
     }
   });
 
-  backLink.href = "index.html";
+  backLink.href = "./";
 })();

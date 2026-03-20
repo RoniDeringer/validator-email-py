@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Capivara">
+  <defs>
+    <linearGradient id="fur" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#a36a3a"/>
+      <stop offset="1" stop-color="#7a4a27"/>
+    </linearGradient>
+  </defs>
+
+  <!-- capybara (simple 2D icon, transparent background) -->
+  <g transform="translate(2 6) scale(1.12)">
+    <!-- body -->
+    <path
+      d="M10 30c0-10 9-18 20-18h9c8 0 14 6 14 13 0 8-6 13-14 13H26C17 38 10 35 10 30Z"
+      fill="url(#fur)"
+      stroke="#5a361d"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <!-- head -->
+    <path
+      d="M7 27c0-8 6-14 14-14h7c6 0 10 4 10 9 0 7-5 11-12 11h-7c-8 0-12-3-12-6Z"
+      fill="url(#fur)"
+      stroke="#5a361d"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <!-- ear -->
+    <path
+      d="M18 12c0-3 2-5 5-5 2 0 4 2 4 4 0 3-3 5-6 5-2 0-3-2-3-4Z"
+      fill="#8a532e"
+      stroke="#5a361d"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <!-- snout -->
+    <path
+      d="M6 26c0-3 2-5 6-5h6c3 0 5 2 5 4 0 3-3 6-8 6H9c-2 0-3-2-3-5Z"
+      fill="#8a532e"
+      stroke="#5a361d"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <!-- eye -->
+    <circle cx="24" cy="23" r="2.2" fill="#111827"/>
+    <!-- nose -->
+    <circle cx="12" cy="27" r="1.4" fill="#111827" opacity="0.95"/>
+    <!-- mouth -->
+    <path d="M14 30c2 2 5 2 7 0" fill="none" stroke="#3b2515" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

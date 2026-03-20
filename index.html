@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Classificador de Emails — Desafio</title>
+    <title>🚀 Validador de E-mails com python</title>
     <meta
       name="description"
       content="Upload de email (.txt/.pdf) ou texto, com classificação Produtivo/Improdutivo e sugestão de resposta."
     />
-    <link rel="stylesheet" href="assets/css/styles.css?v=2" />
-    <script defer src="assets/js/app.js?v=2"></script>
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=4" />
+    <script defer src="assets/js/app.js?v=4"></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -17,9 +19,17 @@
     <header class="topbar">
       <div class="container topbar__inner">
         <div class="brand">
-          <div class="brand__logo" aria-hidden="true">AI</div>
+          <div class="brand__logo" aria-hidden="true">
+            <span class="icon icon--lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path>
+              </svg>
+            </span>
+          </div>
           <div class="brand__text">
-            <div class="brand__title">Classificador de Emails</div>
+            <div class="brand__title">🚀 Validador de E-mails com python</div>
             <div class="brand__subtitle">Produtivo vs. Improdutivo + resposta sugerida</div>
           </div>
         </div>
@@ -158,10 +168,23 @@
     </main>
     <footer class="footer">
       <div class="container footer__inner">
-        <span class="muted">Desenvolvido por Roni Deringer</span>
-        <div class="footer__links">
-          <a href="https://www.linkedin.com/in/ronideringer/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com/RoniDeringer/validator-email-py" target="_blank" rel="noreferrer">GitHub</a>
+        <div class="footer__links" aria-label="Links">
+          <a class="footer__icon-link" href="https://www.linkedin.com/in/ronideringer/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <span class="icon icon--lg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+          </a>
+          <a class="footer__icon-link" href="https://github.com/RoniDeringer/validator-email-py" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <span class="icon icon--lg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </footer>
